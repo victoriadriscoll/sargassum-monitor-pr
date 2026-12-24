@@ -7,12 +7,12 @@
   "site_name": "North route — Palmas del Mar",
   "site_name_es": "Ruta norte — Palmas del Mar",
   "coverage_m2": {
-    "beach_sargassum": 10961,
-    "ocean_sargassum": 1613,
-    "sargassum_brown_tide": 8237
+    "beach_sargassum": 10935,
+    "ocean_sargassum": 1417,
+    "sargassum_brown_tide": 7822
   },
   "coverage_note": "Model estimate, average of the outbound and return passes; not corrected for model accuracy.",
-  "surveyed_ha": 78.5,
+  "surveyed_ha": 74.5,
   "route_covered_pct": 100.0,
   "beaches": [
     {
@@ -107,9 +107,9 @@
   "reviewed": false,
   "altitude_range_m": [
     105,
-    130
+    128
   ],
-  "gsd_cm_per_px": 10.3,
+  "gsd_cm_per_px": 10.2,
   "mask_image": "data/north/N-2026-11-13-1554/mask.png",
   "mask_overlay_png": "data/north/N-2026-11-13-1554/preview.jpg",
   "bounds": [
@@ -136,15 +136,16 @@
     "dataset": "vV1_video-test-112_human-verified"
   },
   "processing": {
-    "program": "make_mission v1.3 (2026-12-23)",
+    "program": "make_mission v1.4 (2026-12-24)",
     "live_program": "recording_run v1.0 (2026-12-23)",
-    "class_maps_used": 1683,
+    "class_maps_used": 1620,
     "class_maps_total": 2206,
-    "pictures_placed": 480,
+    "pictures_placed": 413,
     "pictures_tied_to_ground": 412,
     "pictures_tried": 543,
+    "pictures_outside_landmarks": 67,
     "possible_holes": 0,
     "processed_on": "2026-12-23",
-    "seconds": 567.0
+    "seconds": 565.1
   }
 }
