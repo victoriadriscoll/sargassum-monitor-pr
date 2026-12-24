@@ -34,3 +34,17 @@ export const PR_BOUNDS = [
 export const MAP_CENTER = [18.09, -65.79];
 export const MAP_ZOOM = 14;
 export const DETAIL_ZOOM = 13; // below this, routes show as outlines + labels only
+
+// Upper limits of Light and Moderate, percent covered (the same as LEVELS in make_mission.py on the Jetson).
+export const LEVEL_LIMITS = { beach: [20, 50], water: [5, 15] };
+
+// Coverage as a whole percent for display. Near a limit the number stays on the side of its color:
+// 19.7 % is Light, so it is shown as 19 %, not 20 %. Colors always come from the unrounded value.
+export function shownPct(kind, pct, level) {
+  if (pct === null || pct === undefined || !level) return null;
+  const [low, high] = LEVEL_LIMITS[kind];
+  const n = Math.round(pct);
+  if (level === 'green') return Math.min(n, low - 1);
+  if (level === 'yellow') return Math.min(Math.max(n, low), high);
+  return Math.max(n, high + 1);
+}

@@ -4,7 +4,7 @@ import 'leaflet/dist/leaflet.css';
 import { useI18n, formatDate } from '../i18n.jsx';
 import routes from '../data/routes.json';
 import beaches from '../data/beaches.json';
-import { MAP_CENTER, MAP_ZOOM, PR_BOUNDS, DETAIL_ZOOM, LEVEL_COLORS } from '../constants.js';
+import { MAP_CENTER, MAP_ZOOM, PR_BOUNDS, DETAIL_ZOOM, LEVEL_COLORS, shownPct } from '../constants.js';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -146,12 +146,16 @@ export default function MapView({ missions, onSelectMission, focus }) {
           .on('click', click)
           .addTo(layer);
       }
-      const dot = (kind, level) =>
-        `<span class="beach-tag-level"><i style="background:${LEVEL_COLORS[level || 'none']}"></i>${t(kind)}: ${t(level ? 'level_' + level : 'level_none')}</span>`;
+      const pct = (kind, level, p) => {
+        const n = shownPct(kind, p, level);
+        return n === null ? '' : ` <span class="beach-tag-pct">${n}%</span>`;
+      };
+      const dot = (kind, level, p) =>
+        `<span class="beach-tag-level"><i style="background:${LEVEL_COLORS[level || 'none']}"></i>${t(kind)}: ${t(level ? 'level_' + level : 'level_none')}${pct(kind, level, p)}</span>`;
       L.marker(b.label, {
         icon: L.divIcon({
           className: 'beach-tag-wrap',
-          html: `<div class="beach-tag"><b>${lang === 'es' ? b.name_es : b.name}</b><span class="beach-tag-place">${b.community}, ${b.municipality}</span>${rep ? dot('beach', rep.beach_level) + dot('water', rep.water_level) : ''}</div>`,
+          html: `<div class="beach-tag"><b>${lang === 'es' ? b.name_es : b.name}</b><span class="beach-tag-place">${b.community}, ${b.municipality}</span>${rep ? dot('beach', rep.beach_level, rep.beach_covered_pct) + dot('water', rep.water_level, rep.water_covered_pct) : ''}</div>`,
           iconSize: null,
         }),
         zIndexOffset: 500,

@@ -76,11 +76,9 @@ export default function SiteModal({ mission, beach, onClose }) {
               <strong>{t('partialSurvey', { n: Math.round(mission.route_covered_pct) })}</strong>
             </p>
           )}
-          {mission.reviewed === false && (
-            <p className="slider-hint">
-              <strong>{t('notReviewed')}</strong>
-            </p>
-          )}
+          <p className="slider-hint">
+            <strong>{t('notReviewed')}</strong>
+          </p>
         </section>
 
         {acc && (

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useI18n } from '../i18n.jsx';
-import { LEVEL_COLORS } from '../constants.js';
+import { LEVEL_COLORS, shownPct } from '../constants.js';
 import places from '../data/beaches.json';
 
 // Full name of a beach: beach, community, municipality.
@@ -9,14 +9,15 @@ const placeOf = (id) => {
   return p ? `${p.community}, ${p.municipality}` : '';
 };
 
-const round5 = (n) => Math.round(n / 5) * 5;
-
-function Level({ kind, level }) {
+function Level({ kind, level, pct }) {
   const { t } = useI18n();
+  const n = shownPct(kind, pct, level);
   return (
     <div className="level-box">
       <span className="level-kind">{t(kind)}</span>
-      <span className={`level-pill level-${level || 'none'}`}>{t(level ? `level_${level}` : 'level_none')}</span>
+      <span className={`level-pill level-${level || 'none'}`}>
+        {t(level ? `level_${level}` : 'level_none')}{n !== null && `: ${n}%`}
+      </span>
     </div>
   );
 }
@@ -38,13 +39,13 @@ export default function BeachReport({ beaches, focus }) {
             <span className="beach-place">{placeOf(b.id)}</span>
           </h3>
           <div className="level-row">
-            <Level kind="beach" level={b.beach_level} />
-            <Level kind="water" level={b.water_level} />
+            <Level kind="beach" level={b.beach_level} pct={b.beach_covered_pct} />
+            <Level kind="water" level={b.water_level} pct={b.water_covered_pct} />
           </div>
           {b.beach_level ? (
             <>
               <p className="beach-headline">
-                {t('coveredAbout', { n: Math.max(b.beach_covered_pct > 0 ? 5 : 0, round5(b.beach_covered_pct)) })}
+                {t('coveredAbout', { n: shownPct('beach', b.beach_covered_pct, b.beach_level) })}
               </p>
               {b.stretches.length > 1 && (
                 <>

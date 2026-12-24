@@ -734,3 +734,6 @@ body {
 .map-container.names-only .beach-tag-level { display: none; }
 .beach-tag-place { display: block; font-size: 0.7rem; color: #51636d; }
 .beach-place { display: block; font-size: 0.8rem; font-weight: 400; color: var(--muted); }
+
+/* coverage number next to the color */
+.beach-tag-pct { font-weight: 700; }

@@ -1,7 +1,7 @@
 # SargassumWatch PR
 
 Public map of sargassum surveys at Palmas del Mar, Humacao, Puerto Rico. Student research project
-(ISEF 2027) by Victoria Driscoll, The Palmas Academy.
+by Victoria Driscoll, The Palmas Academy.
 
 A drone streams video to an NVIDIA Jetson Orin Nano on the beach. The Jetson marks sargassum in the
 video, measures its area, and sends only the results here: one mask, one preview and one details file
@@ -33,8 +33,8 @@ it on GitHub Pages. One-time setting: Settings > Pages > Source: **GitHub Action
 - `src/i18n.jsx` : all texts, English and Spanish.
 
 A flight sent by the Jetson is published without a human check. It carries `"reviewed": false`, and the site
-labels it "Automatic result from the Jetson. Model estimate." If a person has looked at a flight, its file can
-be changed to `true`; the label is then not shown.
+labels every flight "Automatic result from the Jetson. Model estimate." `true` only records that a person has
+looked at the flight; it does not change what the site shows.
 
 ## Run it on your own computer
 
