@@ -1,0 +1,139 @@
+{
+  "mission_id": "S-2026-11-07-1115",
+  "source_tier": "tier1_drone",
+  "route_id": "south",
+  "survey_timestamp": "2026-11-07T11:15:11-04:00",
+  "clock": "from the names of the recording files",
+  "site_name": "South route — Palmas del Mar",
+  "site_name_es": "Ruta sur — Palmas del Mar",
+  "coverage_m2": {
+    "beach_sargassum": 748,
+    "ocean_sargassum": 101,
+    "sargassum_brown_tide": 7236
+  },
+  "coverage_note": "Model estimate, average of the outbound and return passes; not corrected for model accuracy.",
+  "surveyed_ha": 43.0,
+  "route_covered_pct": 100.0,
+  "beaches": [
+    {
+      "id": "south-1",
+      "name": "South Beach 1",
+      "name_es": "Playa Sur 1",
+      "length_m": 160,
+      "beach_covered_pct": 7.2,
+      "beach_level": "green",
+      "beach_sargassum_m2": 73,
+      "beach_area_m2": 1016,
+      "sargassum_m2_per_100m": 46,
+      "stretches": [
+        {
+          "covered_pct": 7.2,
+          "level": "green"
+        }
+      ],
+      "water_covered_pct": 0.2,
+      "water_level": "green",
+      "water_ocean_sargassum_pct": 0.1,
+      "water_brown_tide_pct": 0.1
+    },
+    {
+      "id": "south-2",
+      "name": "South Beach 2",
+      "name_es": "Playa Sur 2",
+      "length_m": 140,
+      "beach_covered_pct": 9.0,
+      "beach_level": "green",
+      "beach_sargassum_m2": 78,
+      "beach_area_m2": 860,
+      "sargassum_m2_per_100m": 56,
+      "stretches": [
+        {
+          "covered_pct": 9.0,
+          "level": "green"
+        }
+      ],
+      "water_covered_pct": 0.1,
+      "water_level": "green",
+      "water_ocean_sargassum_pct": 0.0,
+      "water_brown_tide_pct": 0.1
+    },
+    {
+      "id": "south-3",
+      "name": "South Beach 3",
+      "name_es": "Playa Sur 3",
+      "length_m": 310,
+      "beach_covered_pct": 26.2,
+      "beach_level": "yellow",
+      "beach_sargassum_m2": 582,
+      "beach_area_m2": 2225,
+      "sargassum_m2_per_100m": 188,
+      "stretches": [
+        {
+          "covered_pct": 16.7,
+          "level": "green"
+        },
+        {
+          "covered_pct": 33.6,
+          "level": "yellow"
+        }
+      ],
+      "water_covered_pct": 0.3,
+      "water_level": "green",
+      "water_ocean_sargassum_pct": 0.0,
+      "water_brown_tide_pct": 0.2
+    }
+  ],
+  "level_cutoffs_pct": {
+    "beach": [
+      20,
+      50
+    ],
+    "water": [
+      5,
+      15
+    ]
+  },
+  "reviewed": false,
+  "altitude_range_m": [
+    99,
+    118
+  ],
+  "gsd_cm_per_px": 9.8,
+  "mask_image": "data/south/S-2026-11-07-1115/mask.png",
+  "mask_overlay_png": "data/south/S-2026-11-07-1115/preview.jpg",
+  "bounds": [
+    [
+      18.065229962952923,
+      -65.80348705348705
+    ],
+    [
+      18.079023222192102,
+      -65.79341334341333
+    ]
+  ],
+  "model_version": "Phase 1 U-Net (MobileNetV2), frozen — TensorRT FP16 on Jetson Orin Nano",
+  "engine_sha256": "1a4951ff3d1cf320b80f8b6b3fe63ec38f014cfdc27ee6c5687ab3b72e006232",
+  "provenance": "jetson_from_recording",
+  "accuracy": {
+    "video_mean_iou": 0.515,
+    "video_mean_iou_95": [
+      0.443,
+      0.561
+    ],
+    "video_f1": 0.675,
+    "frames": 112,
+    "dataset": "vV1_video-test-112_human-verified"
+  },
+  "processing": {
+    "program": "make_mission v1.3 (2026-12-23)",
+    "live_program": "recording_run v1.0 (2026-12-23)",
+    "class_maps_used": 739,
+    "class_maps_total": 1442,
+    "pictures_placed": 261,
+    "pictures_tied_to_ground": 221,
+    "pictures_tried": 430,
+    "possible_holes": 0,
+    "processed_on": "2026-12-23",
+    "seconds": 402.4
+  }
+}

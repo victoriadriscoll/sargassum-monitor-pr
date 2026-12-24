@@ -1,0 +1,16 @@
+{
+  "site_name": "North route \u2014 Palmas del Mar",
+  "current_mission_id": "N-2026-11-13-01",
+  "missions": [
+    {
+      "mission_id": "N-2026-11-13-01",
+      "survey_timestamp": "2026-11-13T15:51:50-04:00",
+      "severity": null,
+      "coverage_m2": {
+        "beach_sargassum": 10762,
+        "ocean_sargassum": 1445,
+        "sargassum_brown_tide": 7843
+      }
+    }
+  ]
+}

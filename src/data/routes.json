@@ -1,0 +1,173 @@
+[
+  {
+    "route_id": "north",
+    "name": "North route — Palmas del Mar",
+    "name_es": "Ruta norte — Palmas del Mar",
+    "base_map_id": "north-composite-2026-12-23",
+    "base_type": "multi-day composite background; areas are never measured from it",
+    "flight_dates": [
+      "2026-11-07",
+      "2026-11-13",
+      "2026-11-14",
+      "2026-11-27"
+    ],
+    "bounds": [
+      [
+        18.076098003072193,
+        -65.80428648648649
+      ],
+      [
+        18.106526303424594,
+        -65.78444146664147
+      ]
+    ],
+    "resolution_m": 0.5,
+    "tiles": [
+      {
+        "file": "data/base/north/base_r0c1.webp",
+        "bounds": [
+          [
+            18.097711809885244,
+            -65.7948601020601
+          ],
+          [
+            18.106969061172855,
+            -65.78517856737857
+          ]
+        ]
+      },
+      {
+        "file": "data/base/north/base_r0c2.webp",
+        "bounds": [
+          [
+            18.097711809885244,
+            -65.7851832923833
+          ],
+          [
+            18.106969061172855,
+            -65.78425246645246
+          ]
+        ]
+      },
+      {
+        "file": "data/base/north/base_r1c1.webp",
+        "bounds": [
+          [
+            18.088459076533837,
+            -65.7948601020601
+          ],
+          [
+            18.09771632782145,
+            -65.78517856737857
+          ]
+        ]
+      },
+      {
+        "file": "data/base/north/base_r2c0.webp",
+        "bounds": [
+          [
+            18.07920634318243,
+            -65.8045369117369
+          ],
+          [
+            18.088463594470046,
+            -65.79485537705537
+          ]
+        ]
+      },
+      {
+        "file": "data/base/north/base_r2c1.webp",
+        "bounds": [
+          [
+            18.07920634318243,
+            -65.7948601020601
+          ],
+          [
+            18.088463594470046,
+            -65.78517856737857
+          ]
+        ]
+      },
+      {
+        "file": "data/base/north/base_r3c0.webp",
+        "bounds": [
+          [
+            18.075998608475647,
+            -65.8045369117369
+          ],
+          [
+            18.07921086111864,
+            -65.79485537705537
+          ]
+        ]
+      }
+    ],
+    "outline_file": "data/base/north/geo.json"
+  },
+  {
+    "route_id": "south",
+    "name": "South route — Palmas del Mar",
+    "name_es": "Ruta sur — Palmas del Mar",
+    "base_map_id": "south-composite-2026-12-23",
+    "base_type": "multi-day composite background; areas are never measured from it",
+    "flight_dates": [
+      "2026-11-06",
+      "2026-11-07",
+      "2026-11-10",
+      "2026-11-21"
+    ],
+    "bounds": [
+      [
+        18.065455859763258,
+        -65.80320355320355
+      ],
+      [
+        18.078783771573143,
+        -65.79370156870156
+      ]
+    ],
+    "resolution_m": 0.5,
+    "tiles": [
+      {
+        "file": "data/base/south/base_r0c0.webp",
+        "bounds": [
+          [
+            18.069765970904488,
+            -65.80348705348705
+          ],
+          [
+            18.079023222192102,
+            -65.79380551880551
+          ]
+        ]
+      },
+      {
+        "file": "data/base/south/base_r1c0.webp",
+        "bounds": [
+          [
+            18.065229962952923,
+            -65.80348705348705
+          ],
+          [
+            18.069770488840696,
+            -65.79380551880551
+          ]
+        ]
+      },
+      {
+        "file": "data/base/south/base_r1c1.webp",
+        "bounds": [
+          [
+            18.065229962952923,
+            -65.79381024381024
+          ],
+          [
+            18.069770488840696,
+            -65.79341334341333
+          ]
+        ]
+      }
+    ],
+    "outline_file": "data/base/south/geo.json"
+  }
+]
