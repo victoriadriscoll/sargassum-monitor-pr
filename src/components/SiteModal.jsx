@@ -1,6 +1,7 @@
 import { useI18n, formatDateTime } from '../i18n.jsx';
 import { CLASS_KEYS, CLASS_COLORS } from '../constants.js';
 import BeachReport from './BeachReport.jsx';
+import places from '../data/beaches.json';
 import FreshnessBadge from './FreshnessBadge.jsx';
 import TimeSlider from './TimeSlider.jsx';
 import history from '../data/history.json';
@@ -17,9 +18,49 @@ function downloadMissionJson(mission) {
   URL.revokeObjectURL(url);
 }
 
-export default function SiteModal({ mission, beach, onClose }) {
+// The report panel. It leaves the map in view: at the right on a computer, at the bottom on a phone.
+function Panel({ name, onClose, children }) {
+  const { t } = useI18n();
+  return (
+    <aside className="side-panel modal-sheet" role="dialog" aria-label={name}>
+      <button className="modal-close" onClick={onClose} aria-label={t('close')}>
+        ✕
+      </button>
+      {children}
+    </aside>
+  );
+}
+
+// A beach that the chosen flight did not cover: say so and offer its latest survey.
+function NotSurveyed({ beach, latest, onShowFlight, onClose }) {
   const { t, lang } = useI18n();
-  if (!mission) return null;
+  const p = places.find((x) => x.id === beach);
+  const name = lang === 'es' ? p.name_es : p.name;
+  return (
+    <Panel name={name} onClose={onClose}>
+      <header className="modal-header">
+        <h2>{name}</h2>
+        <div className="modal-subline">
+          <span>
+            {p.community}, {p.municipality}
+          </span>
+        </div>
+      </header>
+      <section>
+        <p>{t('beachNotOnFlight')}</p>
+        {latest && (
+          <button className="show-latest" onClick={() => onShowFlight(latest.mission_id)}>
+            {t('showLatest', { d: formatDateTime(latest.survey_timestamp, lang) })}
+          </button>
+        )}
+      </section>
+    </Panel>
+  );
+}
+
+export default function SiteModal({ mission, beach, latest, onShowFlight, onClose }) {
+  const { t, lang } = useI18n();
+  if (!mission) return <NotSurveyed beach={beach} latest={latest} onShowFlight={onShowFlight} onClose={onClose} />;
 
   const fmt = (n) => n.toLocaleString(lang === 'es' ? 'es-PR' : 'en-US');
   const hasHistory = history.current_mission_id === mission.mission_id && history.missions.length > 1;
@@ -27,19 +68,7 @@ export default function SiteModal({ mission, beach, onClose }) {
   const acc = mission.accuracy;
 
   return (
-    <div className="modal-backdrop" onClick={onClose}>
-      <div
-        className="modal-sheet"
-        role="dialog"
-        aria-modal="true"
-        aria-label={name}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="sheet-handle" aria-hidden="true" />
-        <button className="modal-close" onClick={onClose} aria-label={t('close')}>
-          ✕
-        </button>
-
+    <Panel name={name} onClose={onClose}>
         <header className="modal-header">
           <h2>{name}</h2>
           <div className="modal-subline">
@@ -127,7 +156,6 @@ export default function SiteModal({ mission, beach, onClose }) {
           </div>
           <div className="prov-edge">✔ {t(mission.provenance)}</div>
         </footer>
-      </div>
-    </div>
+    </Panel>
   );
 }

@@ -27,7 +27,11 @@ export default function BeachReport({ beaches, focus }) {
   const { t, lang } = useI18n();
   const focusRef = useRef(null);
   useEffect(() => {
-    focusRef.current?.scrollIntoView({ block: 'start' });
+    const card = focusRef.current;
+    if (!card) return;
+    // The first beach: show the panel from its top, with the title.
+    if (card === card.parentElement.firstElementChild) card.closest('.side-panel').scrollTop = 0;
+    else card.scrollIntoView({ block: 'start' });
   }, [focus]);
   const fmt = (n) => n.toLocaleString(lang === 'es' ? 'es-PR' : 'en-US');
   return (

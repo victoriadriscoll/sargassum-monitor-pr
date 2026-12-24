@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { I18nProvider, useI18n } from './i18n.jsx';
 import DemoBanner from './components/DemoBanner.jsx';
 import MapView from './components/MapView.jsx';
@@ -14,8 +14,7 @@ const day = (iso) => iso.slice(0, 10);
 
 function AppInner() {
   const { t } = useI18n();
-  const [selectedMission, setSelectedMission] = useState(null);
-  const [beach, setBeach] = useState(null);
+  const [panel, setPanel] = useState(null); // { route, beach }: what the side panel shows
   const [showAbout, setShowAbout] = useState(false);
   const [focus, setFocus] = useState(null);
 
@@ -39,10 +38,19 @@ function AppInner() {
 
   const routesWithBase = useMemo(() => new Set(routesData.map((r) => r.route_id)), []);
 
-  const onSelectMission = useCallback((m, beachId = null) => {
-    setBeach(beachId);
-    setSelectedMission(m);
-  }, []);
+  const onOpen = useCallback((route, beach = null) => setPanel({ route, beach }), []);
+  const onClose = useCallback(() => setPanel(null), []);
+  const panelMission = panel && missions.find((m) => m.route_id === panel.route);
+  const panelLatest = panel && missionsData.find((m) => m.route_id === panel.route);
+  // The panel follows the chosen flight; the report of a whole route closes if that route was not flown.
+  const panelOpen = !!panel && (!!panelMission || !!panel.beach);
+
+  useEffect(() => {
+    if (!panelOpen) return undefined;
+    const onKey = (e) => e.key === 'Escape' && setPanel(null);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [panelOpen]);
   const onFocus = useCallback((route) => setFocus({ route, n: Date.now() }), []);
 
   return (
@@ -68,13 +76,20 @@ function AppInner() {
         flight={flight}
         setFlight={setFlight}
       />
-      <main className="map-wrap">
-        <MapView missions={missions} onSelectMission={onSelectMission} focus={focus} />
+      <main className={`map-wrap ${panelOpen ? 'panel-open' : ''}`}>
+        <MapView missions={missions} onOpen={onOpen} focus={focus} panelOpen={panelOpen} />
         <Legend />
+        {panelOpen && (
+          <SiteModal
+            key={panelMission?.mission_id || panel.beach}
+            mission={panelMission}
+            beach={panel.beach}
+            latest={panelLatest}
+            onShowFlight={setFlight}
+            onClose={onClose}
+          />
+        )}
       </main>
-      {selectedMission && (
-        <SiteModal mission={selectedMission} beach={beach} onClose={() => setSelectedMission(null)} />
-      )}
       {showAbout && <AboutPage onClose={() => setShowAbout(false)} />}
     </div>
   );

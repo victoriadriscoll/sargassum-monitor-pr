@@ -730,10 +730,26 @@ body {
 .stretch-ends { display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
 .beach-detail { font-size: 0.84rem; color: var(--muted); margin: 8px 0 0; }
 .modal-sheet .modal-close { position: sticky; top: 4px; float: right; z-index: 5; }
-.beach-card { scroll-margin-top: 48px; }
+.beach-card { scroll-margin-top: 10px; }
 .map-container.names-only .beach-tag-level { display: none; }
 .beach-tag-place { display: block; font-size: 0.7rem; color: #51636d; }
 .beach-place { display: block; font-size: 0.8rem; font-weight: 400; color: var(--muted); }
 
 /* coverage number next to the color */
 .beach-tag-pct { font-weight: 700; }
+
+/* Report panel beside the map. Sizes are also used in MapView.jsx (room). */
+.modal-sheet.side-panel {
+  position: absolute; z-index: 1500; left: 0; right: 0; bottom: 0; width: auto; height: 55%; max-height: none;
+  border-radius: 16px 16px 0 0; box-shadow: 0 -3px 14px rgba(0, 0, 0, 0.3); animation: none;
+}
+@media (min-width: 700px) {
+  .modal-sheet.side-panel {
+    left: auto; top: 0; width: min(460px, 42vw); height: auto; border-radius: 0; padding: 16px 20px 22px;
+    box-shadow: -3px 0 14px rgba(0, 0, 0, 0.3);
+  }
+  .map-wrap.panel-open .leaflet-right { right: min(460px, 42vw); }
+}
+.show-latest {
+  font: inherit; font-weight: 700; color: #fff; background: #0e4f6e; border: 0; border-radius: 8px; padding: 10px 14px; cursor: pointer;
+}
