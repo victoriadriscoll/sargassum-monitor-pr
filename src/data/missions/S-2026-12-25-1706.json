@@ -2,18 +2,18 @@
   "mission_id": "S-2026-12-25-1706",
   "source_tier": "tier1_drone",
   "route_id": "south",
-  "survey_timestamp": "2026-12-25T17:06:30-04:00",
+  "survey_timestamp": "2026-12-25T17:06:29-04:00",
   "clock": "network-checked",
   "site_name": "South route — Palmas del Mar",
   "site_name_es": "Ruta sur — Palmas del Mar",
   "coverage_m2": {
-    "beach_sargassum": 1116,
-    "ocean_sargassum": 1188,
+    "beach_sargassum": 1112,
+    "ocean_sargassum": 1186,
     "sargassum_brown_tide": 923
   },
   "coverage_note": "Model estimate, average of the outbound and return passes; not corrected for model accuracy.",
-  "surveyed_ha": 36.2,
-  "route_covered_pct": 93.6,
+  "surveyed_ha": 36.1,
+  "route_covered_pct": 95.1,
   "beaches": [
     {
       "id": "south-1",
@@ -41,20 +41,20 @@
       "name": "South Beach 2",
       "name_es": "Playa Sur 2",
       "length_m": 140,
-      "beach_covered_pct": 23.8,
+      "beach_covered_pct": 23.9,
       "beach_level": "yellow",
-      "beach_sargassum_m2": 246,
-      "beach_area_m2": 1032,
-      "sargassum_m2_per_100m": 176,
+      "beach_sargassum_m2": 245,
+      "beach_area_m2": 1029,
+      "sargassum_m2_per_100m": 175,
       "stretches": [
         {
-          "covered_pct": 23.8,
+          "covered_pct": 23.9,
           "level": "yellow"
         }
       ],
-      "water_covered_pct": 3.0,
+      "water_covered_pct": 2.9,
       "water_level": "green",
-      "water_ocean_sargassum_pct": 2.5,
+      "water_ocean_sargassum_pct": 2.4,
       "water_brown_tide_pct": 0.5
     },
     {
@@ -62,18 +62,18 @@
       "name": "South Beach 3",
       "name_es": "Playa Sur 3",
       "length_m": 310,
-      "beach_covered_pct": 29.6,
+      "beach_covered_pct": 31.5,
       "beach_level": "yellow",
-      "beach_sargassum_m2": 614,
-      "beach_area_m2": 2074,
-      "sargassum_m2_per_100m": 198,
+      "beach_sargassum_m2": 762,
+      "beach_area_m2": 2418,
+      "sargassum_m2_per_100m": 246,
       "stretches": [
         {
-          "covered_pct": 24.5,
+          "covered_pct": 21.4,
           "level": "yellow"
         },
         {
-          "covered_pct": 36.0,
+          "covered_pct": 40.8,
           "level": "yellow"
         }
       ],
@@ -95,8 +95,8 @@
   },
   "reviewed": false,
   "altitude_range_m": [
-    93,
-    105
+    95,
+    106
   ],
   "gsd_cm_per_px": 9.8,
   "mask_image": "data/south/S-2026-12-25-1706/mask.png",
@@ -125,16 +125,16 @@
     "dataset": "vV1_video-test-112_human-verified"
   },
   "processing": {
-    "program": "make_mission v1.4.1 (2026-12-24), locate v1.1",
+    "program": "make_mission v1.4.2 (2026-12-25), locate v1.1",
     "live_program": "live_run v1.2 (2026-12-23)",
     "class_maps_used": 760,
     "class_maps_total": 1443,
     "pictures_placed": 169,
-    "pictures_tied_to_ground": 147,
+    "pictures_tied_to_ground": 155,
     "pictures_tried": 329,
     "pictures_outside_landmarks": 45,
     "possible_holes": 6,
     "processed_on": "2026-12-25",
-    "seconds": 331.2
+    "seconds": 321.5
   }
 }
