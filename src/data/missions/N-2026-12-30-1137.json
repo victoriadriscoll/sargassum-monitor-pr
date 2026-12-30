@@ -1,0 +1,151 @@
+{
+  "mission_id": "N-2026-12-30-1137",
+  "source_tier": "tier1_drone",
+  "route_id": "north",
+  "survey_timestamp": "2026-12-30T11:37:39-04:00",
+  "clock": "network-checked",
+  "site_name": "North route — Palmas del Mar",
+  "site_name_es": "Ruta norte — Palmas del Mar",
+  "coverage_m2": {
+    "beach_sargassum": 9660,
+    "ocean_sargassum": 135,
+    "sargassum_brown_tide": 4525
+  },
+  "coverage_note": "Model estimate, average of the outbound and return passes; not corrected for model accuracy.",
+  "surveyed_ha": 69.8,
+  "route_covered_pct": 100.0,
+  "beaches": [
+    {
+      "id": "north-1",
+      "name": "North Beach 1",
+      "name_es": "Playa Norte 1",
+      "length_m": 1320,
+      "beach_covered_pct": 21.3,
+      "beach_level": "yellow",
+      "beach_sargassum_m2": 3274,
+      "beach_area_m2": 15389,
+      "sargassum_m2_per_100m": 248,
+      "stretches": [
+        {
+          "covered_pct": 36.8,
+          "level": "yellow"
+        },
+        {
+          "covered_pct": 28.0,
+          "level": "yellow"
+        },
+        {
+          "covered_pct": 14.3,
+          "level": "green"
+        },
+        {
+          "covered_pct": 18.4,
+          "level": "green"
+        },
+        {
+          "covered_pct": 8.8,
+          "level": "green"
+        }
+      ],
+      "water_covered_pct": 0.5,
+      "water_level": "green",
+      "water_ocean_sargassum_pct": 0.0,
+      "water_brown_tide_pct": 0.5
+    },
+    {
+      "id": "north-2",
+      "name": "North Beach 2",
+      "name_es": "Playa Norte 2",
+      "length_m": 1440,
+      "beach_covered_pct": 44.1,
+      "beach_level": "yellow",
+      "beach_sargassum_m2": 6067,
+      "beach_area_m2": 13767,
+      "sargassum_m2_per_100m": 421,
+      "stretches": [
+        {
+          "covered_pct": 20.6,
+          "level": "yellow"
+        },
+        {
+          "covered_pct": 42.0,
+          "level": "yellow"
+        },
+        {
+          "covered_pct": 55.4,
+          "level": "red"
+        },
+        {
+          "covered_pct": 48.8,
+          "level": "yellow"
+        },
+        {
+          "covered_pct": 48.3,
+          "level": "yellow"
+        },
+        {
+          "covered_pct": 35.8,
+          "level": "yellow"
+        }
+      ],
+      "water_covered_pct": 0.0,
+      "water_level": "green",
+      "water_ocean_sargassum_pct": 0.0,
+      "water_brown_tide_pct": 0.0
+    }
+  ],
+  "level_cutoffs_pct": {
+    "beach": [
+      20,
+      50
+    ],
+    "water": [
+      5,
+      15
+    ]
+  },
+  "reviewed": false,
+  "altitude_range_m": [
+    104,
+    107
+  ],
+  "gsd_cm_per_px": 10.1,
+  "mask_image": "data/north/N-2026-12-30-1137/mask.png",
+  "mask_overlay_png": "data/north/N-2026-12-30-1137/preview.jpg",
+  "bounds": [
+    [
+      18.075998608475647,
+      -65.8045369117369
+    ],
+    [
+      18.106969061172855,
+      -65.78425246645246
+    ]
+  ],
+  "model_version": "Phase 1 U-Net (MobileNetV2), frozen — TensorRT FP16 on Jetson Orin Nano",
+  "engine_sha256": "1a4951ff3d1cf320b80f8b6b3fe63ec38f014cfdc27ee6c5687ab3b72e006232",
+  "provenance": "jetson_live",
+  "accuracy": {
+    "video_mean_iou": 0.515,
+    "video_mean_iou_95": [
+      0.443,
+      0.561
+    ],
+    "video_f1": 0.675,
+    "frames": 112,
+    "dataset": "vV1_video-test-112_human-verified"
+  },
+  "processing": {
+    "program": "make_mission v1.4.2 (2026-12-25), locate v1.1",
+    "live_program": "live_run v1.2 (2026-12-23)",
+    "class_maps_used": 1931,
+    "class_maps_total": 2242,
+    "pictures_placed": 413,
+    "pictures_tied_to_ground": 274,
+    "pictures_tried": 479,
+    "pictures_outside_landmarks": 26,
+    "possible_holes": 0,
+    "processed_on": "2026-12-30",
+    "seconds": 683.6
+  }
+}
